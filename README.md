@@ -1,6 +1,6 @@
 # WinAwake
 
-A Windows system tray utility looking like a play symbol that auto-starts with your Windows session and, when active:
+A Windows system tray utility looking like a play symbol that auto-starts with your user session and, when active:
 - Prevents sleep and hibernation;
 - Prevents display blanking and screensaver activation;
 - Prevents other applications from detecting user inactivity.
@@ -11,7 +11,7 @@ Left-click the tray icon to toggle the state:
 - Red icon: active;
 - Grey icon: idle.
 
-Icon will be automatically greyed (paused) while running on battery power or when the workstation is locked.
+Icon will be automatically greyed (paused) while running on battery power.
 
 Right-click to:
 - Toggle the startup state (active/idle);
