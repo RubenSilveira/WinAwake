@@ -9,12 +9,12 @@ A Windows system tray utility looking like a play symbol that auto-starts with y
 
 Left-click the tray icon to toggle the state:
 - Red icon: active;
-- Grey icon: idle;
+- Grey icon: idle.
 
 Icon will be automatically greyed (paused) while running on battery power or when the workstation is locked.
 
 Right-click to:
-- Toggle the startup state;
+- Toggle the startup state (active/idle);
 - Check for updates.
 
 ## Requirements
@@ -45,9 +45,6 @@ Developed using VS Code; tested on Windows 11 x64 only.
 
 ### Setup your build environment:
 ```cmd
-REM Install PowerShell
-winget install Microsoft.PowerShell
-
 REM Install the (cross-)compiler toolchain
 winget install MartinStorsjo.LLVM-MinGW.UCRT
 
