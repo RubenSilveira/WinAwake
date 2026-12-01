@@ -1,0 +1,34 @@
+#ifndef RESOURCE_H
+#define RESOURCE_H
+
+#define IDI_MAIN_ICON         101
+#define IDI_IDLE_ICON         102
+
+#define IDS_APP_NAME          1001
+#define IDS_TOOLTIP_ACTIVE    1002
+#define IDS_TOOLTIP_IDLE      1003
+#define IDS_TOOLTIP_PAUSED    1004
+#define IDS_MENU_ACTIVE       1005
+#define IDS_MENU_STARTUP      1006
+#define IDS_MENU_UPDATE       1007
+#define IDS_MENU_ABOUT        1008
+#define IDS_MENU_EXIT         1009
+#define IDS_UPDATE_CHECKING   1010
+#define IDS_UPDATE_DOWNLOAD   1011
+#define IDS_UPDATE_NONE       1012
+
+#define APP_VERSION_MAJOR     5
+#define APP_VERSION_MINOR     26
+#define APP_VERSION_BUILD     12
+#define APP_VERSION_REVISION  1
+
+#define APP_STR2(x) #x
+#define APP_STR(x) APP_STR2(x)
+
+#define APP_VERSION_STRING \
+    APP_STR(APP_VERSION_MAJOR) "." \
+    APP_STR(APP_VERSION_MINOR) "." \
+    APP_STR(APP_VERSION_BUILD) "." \
+    APP_STR(APP_VERSION_REVISION)
+
+#endif // RESOURCE_H

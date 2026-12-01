@@ -1,4 +1,4 @@
-﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
 	<Package Name="WinAwake" Manufacturer="WinAwake"
 			 Version="!(bind.FileVersion.WinAwake.exe)"
 			 Scope="perUser"
@@ -6,7 +6,7 @@
 			 ProductCode="FE3D24DB-5C73-4AC0-AB1F-C4E76A45D5C3">
 		<MajorUpgrade DowngradeErrorMessage="A newer version of WinAwake is already installed." />
 		<Media Id="1" EmbedCab="yes" Cabinet="WinAwake" />
-		<Icon Id="WinAwake" SourceFile="..\Resources\Icons\Main.ico" />
+		<Icon Id="WinAwake" SourceFile="res\main.ico" />
 		<Property Id="ARPPRODUCTICON" Value="WinAwake" />
 		<Property Id="ARPNOMODIFY" Value="yes" />
 		<Property Id="ARPHELPLINK" Value="https://github.com/RubenSilveira/WinAwake" />
@@ -23,7 +23,7 @@
 							   Value="[INSTALLFOLDER]"
 							   Type="string"
 							   KeyPath="yes" />
-				<File Id="WinAwake.exe" Source="WinAwake.exe">
+				<File Id="WinAwake.exe" Source="$(var.SourceExe)">
 					<Shortcut Name="WinAwake" Directory="StartMenuFolder" />
 					<Shortcut Name="WinAwake" Directory="StartupFolder" />
 				</File>

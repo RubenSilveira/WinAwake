@@ -1,0 +1,23 @@
+{
+  "configurations": [
+    {
+      "name": "Windows x64 (LLVM-MinGW)",
+      "includePath": [
+        "${workspaceFolder}/**"
+      ],
+      "compilerPath": "x86_64-w64-mingw32-clang",
+      "cStandard": "c17",
+      "intelliSenseMode": "windows-clang-x64"
+    },
+    {
+      "name": "Windows ARM64 (LLVM-MinGW)",
+      "includePath": [
+        "${workspaceFolder}/**"
+      ],
+      "compilerPath": "aarch64-w64-mingw32-clang",
+      "cStandard": "c17",
+      "intelliSenseMode": "windows-clang-arm64"
+    }
+  ],
+  "version": 4
+}

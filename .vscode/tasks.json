@@ -1,0 +1,142 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build EXE (x64-debug)",
+            "command": "New-Item -ItemType Directory -Force -Path build/x64-debug | Out-Null; x86_64-w64-mingw32-windres res/resource.rc -O coff -o build/x64-debug/resource.res; x86_64-w64-mingw32-clang -D_DEBUG -O2 -Wall -Wextra -Wpedantic -mwindows -Iinclude src/*.c build/x64-debug/resource.res -ladvapi32 -lshell32 -lwininet -lwtsapi32 -o build/x64-debug/WinAwake.exe;",
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Build EXE (arm64-debug)",
+            "command": "New-Item -ItemType Directory -Force -Path build/arm64-debug | Out-Null; aarch64-w64-mingw32-windres res/resource.rc -O coff -o build/arm64-debug/resource.res; aarch64-w64-mingw32-clang -D_DEBUG -O2 -Wall -Wextra -Wpedantic -mwindows -Iinclude src/*.c build/arm64-debug/resource.res -ladvapi32 -lshell32 -lwininet -lwtsapi32 -o build/arm64-debug/WinAwake.exe;",
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "Build EXE (x64-release)",
+            "command": "New-Item -ItemType Directory -Force -Path build/x64-release | Out-Null; x86_64-w64-mingw32-windres res/resource.rc -O coff -o build/x64-release/resource.res; x86_64-w64-mingw32-clang -D_RELEASE -O2 -Wall -Wextra -Wpedantic -mwindows -Iinclude src/*.c build/x64-release/resource.res -ladvapi32 -lshell32 -lwininet -lwtsapi32 -o build/x64-release/WinAwake.exe;",
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "Build EXE (arm64-release)",
+            "command": "New-Item -ItemType Directory -Force -Path build/arm64-release | Out-Null; aarch64-w64-mingw32-windres res/resource.rc -O coff -o build/arm64-release/resource.res; aarch64-w64-mingw32-clang -D_RELEASE -O2 -Wall -Wextra -Wpedantic -mwindows -Iinclude src/*.c build/arm64-release/resource.res -ladvapi32 -lshell32 -lwininet -lwtsapi32 -o build/arm64-release/WinAwake.exe;",
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "Package MSI (x64-release)",
+            "command": "$exe='build\\x64-release\\WinAwake.exe'; $ver=(Get-Item $exe).VersionInfo.FileVersion.Trim(); wix build installer.wxs -arch x64 -d SourceExe=$exe -out \"build\\WinAwake-v$ver-x64.msi\" -nologo -acceptEula wix7;",
+            "dependsOn": [
+                "Build EXE (x64-release)"
+            ],
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "Package MSI (arm64-release)",
+            "command": "$exe='build\\arm64-release\\WinAwake.exe'; $ver=(Get-Item $exe).VersionInfo.FileVersion.Trim(); wix build installer.wxs -arch arm64 -d SourceExe=$exe -out \"build\\WinAwake-v$ver-arm64.msi\" -nologo -acceptEula wix7;",
+            "dependsOn": [
+                "Build EXE (arm64-release)"
+            ],
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "Package MSIs",
+            "dependsOn": [
+                "Package MSI (x64-release)",
+                "Package MSI (arm64-release)"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "Clean",
+            "command": "Remove-Item -Recurse -Force build -ErrorAction SilentlyContinue;",
+            "type": "shell",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-Command"]
+                }
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        }
+    ]
+}

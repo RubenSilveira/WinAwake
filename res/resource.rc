@@ -1,0 +1,62 @@
+#include <windows.h>
+#include "../include/resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+STRINGTABLE
+BEGIN
+    IDS_APP_NAME          "WinAwake"
+    IDS_TOOLTIP_ACTIVE    "WinAwake\nActive"
+    IDS_TOOLTIP_IDLE      "WinAwake\nIdle"
+    IDS_TOOLTIP_PAUSED    "WinAwake\nPaused"
+    IDS_MENU_ACTIVE       "Active"
+    IDS_MENU_STARTUP      "Active on start"
+    IDS_MENU_UPDATE       "Check for update"
+    IDS_MENU_ABOUT        "About"
+    IDS_MENU_EXIT         "Exit"
+    IDS_UPDATE_CHECKING   "Checking for update"
+    IDS_UPDATE_DOWNLOAD   "!!! Download update !!!"
+    IDS_UPDATE_NONE       "No available update"
+END
+
+// Icons
+IDI_MAIN_ICON         ICON "main.ico"
+IDI_IDLE_ICON         ICON "idle.ico"
+
+// Application Manifest (ID 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID)
+1 RT_MANIFEST "manifest.xml"
+
+// Version Metadata (Used by MSI upgrades)
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     APP_VERSION_MAJOR,APP_VERSION_MINOR,APP_VERSION_BUILD,APP_VERSION_REVISION
+PRODUCTVERSION  APP_VERSION_MAJOR,APP_VERSION_MINOR,APP_VERSION_BUILD,APP_VERSION_REVISION
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+  FILEFLAGS     VS_FF_DEBUG
+#else
+  FILEFLAGS     0x0L
+#endif
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        // 0409 = U.S. English, 04B0 = Unicode (UTF-16)
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "WinAwake"
+            VALUE "FileDescription",  "WinAwake"
+            VALUE "FileVersion",      APP_VERSION_STRING
+            VALUE "InternalName",     "WinAwake.exe"
+            VALUE "LegalCopyright",   "Copyright (C) 2026"
+            VALUE "OriginalFilename", "WinAwake.exe"
+            VALUE "ProductName",      "WinAwake"
+            VALUE "ProductVersion",   APP_VERSION_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
